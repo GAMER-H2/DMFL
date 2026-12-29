@@ -257,7 +257,7 @@ impl Computed {
             max_size: Size { width: lpa(self.max[0]), height: lpa(self.max[1]) },
             margin: rect(self.margin.map(lpa)),
             padding: rect(self.padding.map(lp)),
-            border: rect(self.border.map(|w| LengthPercentage::length(w))),
+            border: rect(self.border.map(LengthPercentage::length)),
             align_items: self.items.map(items).unwrap_or_default(),
             align_self: self.align_self.map(items),
             justify_content: self.justify.map(content).unwrap_or_default(),

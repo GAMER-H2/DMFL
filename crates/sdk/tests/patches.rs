@@ -64,7 +64,7 @@ fn items(r: &mut Rng, n: usize) -> Value {
         ids.swap(i, j);
     }
     Value::list(ids[..r.below(n + 1)].iter().map(|id| {
-        let sub = Value::list((0..r.below(3)).map(|x| Value::from(x)));
+        let sub = Value::list((0..r.below(3)).map(Value::from));
         Value::map([("id", Value::from(*id)), ("name", Value::from(format!("n{}", r.below(3)))), ("on", Value::Bool(r.below(2) == 0)), ("sub", sub)])
     }))
 }

@@ -81,6 +81,6 @@ fn runaway_code_is_stopped() {
     assert!(run("return fib(60)", &[]).0.is_err());
     assert!(run("return f(a, b)", &[]).0.is_err());
     let big = Value::list((0..1000).map(|_| Value::Null));
-    assert!(run("let s = 'x'; for (x of a) { s = s + s } return s", &[big.clone()]).0.is_err());
+    assert!(run("let s = 'x'; for (x of a) { s = s + s } return s", std::slice::from_ref(&big)).0.is_err());
     assert!(run("for (x of a) { for (y of a) { for (z of a) { v = z } } }", &[big]).0.is_err());
 }
