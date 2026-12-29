@@ -1,0 +1,30 @@
+<script>
+  server let tasks = [{ id: 1, text: "Water the plants", done: true }, { id: 2, text: "Buy bread", done: false }]
+  client let draft = ""
+
+  server fn add(text)
+  server fn toggle(id)
+
+  client fn submit() {
+    if (trim(draft) == "") return
+    add(draft)
+    draft = ""
+  }
+</script>
+
+<window title="Tasks ({tasks.length})" width=360 height=240>
+  <main>
+    {#each tasks as t (t.id)}
+      <button class="quiet task" class:done={t.done} onclick={() => toggle(t.id)}>{t.text}</button>
+    {/each}
+  </main>
+  <input bind:value={draft} placeholder="New task" label="New task" onsubmit={() => submit()}/>
+</window>
+
+<style>
+  main { flex: 1; display: flex; flex-direction: column; gap: 4px; padding: 10px; overflow: auto; }
+  .task { justify-content: flex-start; transition: opacity 120ms ease-out; }
+  .task:hover { background: var(--raised); }
+  .done { opacity: 0.4; }
+  input { margin: 10px; }
+</style>
