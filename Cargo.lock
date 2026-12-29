@@ -839,6 +839,7 @@ dependencies = [
 [[package]]
 name = "porthole-ipc"
 version = "0.1.0"
+source = "git+https://github.com/GAMER-H2/porthole#3d6985c4526f9f4016d663574c61a6d0cec362ed"
 dependencies = [
  "anyhow",
  "postcard",
@@ -1764,7 +1765,3 @@ checksum = "e39092388c778273591853da532df6a144145767ed5e4f7ab7c909e1bd59ca15"
 dependencies = [
  "zune-core",
 ]
-
-[[patch.unused]]
-name = "lift"
-version = "0.1.0"
