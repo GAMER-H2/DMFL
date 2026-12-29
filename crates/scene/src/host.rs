@@ -29,7 +29,8 @@ pub fn write<T: Serialize>(to: &mut impl Write, m: &T) -> io::Result<()> {
     let mut all = Vec::with_capacity(b.len() + 4);
     all.extend((b.len() as u32).to_le_bytes());
     all.extend(b);
-    to.write_all(&all)
+    to.write_all(&all)?;
+    to.flush()
 }
 
 /// Takes messages out of a stream that arrives in pieces.

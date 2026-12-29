@@ -34,6 +34,7 @@ const SRC: &str = r##"
   client let picked = null
   client let query = ""
   client let clicks = 0
+  client let naming = false
   server fn open(id)
   server fn find(text)
 </script>
@@ -48,7 +49,8 @@ const SRC: &str = r##"
     {/each}
   </div>
   <textarea doc="note"></textarea>
-  <footer>{status}, {picked == null ? "none" : picked}{#if picked != null}<i class="tag">picked</i>{/if}</footer>
+  <footer>{status}, {picked == null ? "none" : picked}{#if picked != null}<i class="tag">picked</i>{/if}
+    <button onclick={() => naming = !naming}>Name</button>{#if naming}<input bind:value={query} autofocus/>{/if}</footer>
 </window>
 <style>
   header { display: flex; gap: 8px; padding: 8px; }
@@ -176,6 +178,17 @@ fn typing_echoes_at_once_and_is_submitted() {
     r.press("Enter");
     r.settle();
     assert!(r.ui.find("find xhéll, none").is_some());
+}
+
+#[test]
+fn a_field_that_appears_can_take_the_focus() {
+    let mut r = Rig::new();
+    r.click_text("Name", 1);
+    r.typed("abc");
+    assert_eq!(r.ui.client_var("query"), Value::from("abc"));
+    r.click_text("Name", 1);
+    r.typed("d");
+    assert_eq!(r.ui.client_var("query"), Value::from("abc"), "it is gone, and the keyboard with it");
 }
 
 #[test]

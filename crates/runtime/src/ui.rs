@@ -419,9 +419,6 @@ impl Ui {
         }
         self.props_changed(id, None);
         self.restyle(id);
-        if self.nodes[&id].prop("autofocus").truthy() {
-            self.set_focus(Some(id));
-        }
         self.relayout = true;
         Ok(())
     }
@@ -795,6 +792,8 @@ impl Ui {
         if let Err(e) = done {
             tracing::error!("layout failed: {e}");
         }
+        let eager = |n: &&N| n.visible && n.prop("autofocus").truthy();
+        let before: Vec<NodeId> = self.nodes.values().filter(eager).map(|n| n.id).collect();
         for n in self.nodes.values_mut() {
             n.visible = false;
         }
@@ -803,6 +802,14 @@ impl Ui {
         }
         let mut order = 0;
         self.place(self.root, None, (0.0, 0.0), &mut order);
+        // A field that asks for the focus gets it when it appears, and again when the one that has it goes away.
+        let eager: Vec<NodeId> = self.nodes.values().filter(eager).map(|n| n.id).collect();
+        let lost = self.focus.is_none_or(|f| !self.nodes[&f].visible);
+        if let Some(id) = eager.iter().find(|i| !before.contains(i)).or(eager.first().filter(|_| lost && !before.is_empty())) {
+            self.set_focus(Some(*id));
+        } else if lost && self.focus.is_some() {
+            self.set_focus(None);
+        }
         let gone: Vec<Key> = self.layers.iter().filter(|(_, l)| !l.seen).map(|(k, _)| *k).collect();
         for k in gone {
             self.layers.remove(&k);
