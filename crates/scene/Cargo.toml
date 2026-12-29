@@ -1,0 +1,14 @@
+[package]
+name = "dmfl-scene"
+description = "DMFL's scene format: what a native app sends to the screens that show it"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+serde.workspace = true
+serde_bytes.workspace = true
+postcard.workspace = true
+wasmi = "2"

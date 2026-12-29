@@ -1,0 +1,13 @@
+[package]
+name = "dmfl-sdk"
+description = "Server side of DMFL apps: state, logic and patches"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tracing.workspace = true
+dmfl-scene.workspace = true
+dmfl-compiler.workspace = true

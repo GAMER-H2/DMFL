@@ -1,0 +1,26 @@
+<script>
+  prop active = false
+  prop label = ""
+  prop onclick
+  prop ondblclick
+  prop oncontext
+</script>
+
+<div class="row" class:active={active} role="option" {label} {onclick} {ondblclick} {oncontext}>
+  <slot/>
+</div>
+
+<style>
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    height: 100%;
+    padding: 0 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+  .row:hover { background: var(--hover); }
+  .row.active { background: var(--select); }
+</style>

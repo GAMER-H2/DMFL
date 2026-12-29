@@ -1,0 +1,18 @@
+[package]
+name = "dmfl-compiler"
+description = "Compiler of the Desktop Markup Framework Language"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+dmfl-scene.workspace = true
+wasm-encoder = "0.264"
+
+[[bin]]
+name = "dmfl"
+path = "src/main.rs"
+
+[dev-dependencies]
+anyhow.workspace = true

@@ -1,0 +1,17 @@
+<script>
+  prop text = ""
+</script>
+
+<div class="empty">{text}</div>
+
+<style>
+  .empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 24px;
+    color: var(--dim);
+    text-align: center;
+  }
+</style>

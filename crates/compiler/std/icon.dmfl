@@ -1,0 +1,23 @@
+<script>
+  prop src
+  prop name = ""
+  prop size = 32
+</script>
+
+{#if src}
+  <img src={src} label={name} style:width={size} style:height={size}/>
+{:else}
+  <div class="letter" style:width={size} style:height={size} label={name}>{upper(slice(name, 0, 1))}</div>
+{/if}
+
+<style>
+  .letter {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: linear-gradient(160deg, #6f6480, #4b4358);
+    font-weight: 600;
+    flex: none;
+  }
+</style>

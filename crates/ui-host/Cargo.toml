@@ -1,0 +1,19 @@
+[package]
+name = "dmfl-ui-host"
+description = "Shows one DMFL app on Porthole"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "ui-host"
+path = "src/main.rs"
+
+[dependencies]
+anyhow.workspace = true
+dmfl-runtime.workspace = true
+porthole-ipc.workspace = true
+rustix = { version = "1", features = ["event"] }
+tracing.workspace = true
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }

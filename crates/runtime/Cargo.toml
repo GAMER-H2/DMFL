@@ -1,0 +1,20 @@
+[package]
+name = "dmfl-runtime"
+description = "Client side of DMFL apps: layout, drawing, animation and input"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+tracing.workspace = true
+dmfl-scene.workspace = true
+taffy = { version = "0.17", default-features = false, features = ["std", "taffy_tree", "flexbox", "grid", "block_layout", "content_size"] }
+parley = "0.14"
+swash = "0.2.11"
+tiny-skia = "0.12"
+resvg = { version = "0.47", default-features = false, features = ["raster-images"] }
+
+[dev-dependencies]
+dmfl-sdk.workspace = true
