@@ -52,6 +52,11 @@ impl Host {
         self.ui.as_ref().map(Ui::revision).or(self.first.as_ref().map(|s| s.revision))
     }
 
+    /// Size of the content, in units, once Porthole has said it.
+    pub fn size(&self) -> Option<(f32, f32)> {
+        self.conf.map(|c| (c.0, c.1))
+    }
+
     pub fn ui(&mut self) -> Option<&mut Ui> {
         self.ui.as_mut()
     }
