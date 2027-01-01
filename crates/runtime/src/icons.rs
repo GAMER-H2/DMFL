@@ -12,6 +12,8 @@ pub fn shape(name: &str) -> Option<&'static str> {
         "up" => r#"<path d="M12 19V5M6 11l6-6 6 6"/>"#,
         "back" => r#"<path d="M19 12H5M11 6l-6 6 6 6"/>"#,
         "plus" => r#"<path d="M12 5v14M5 12h14"/>"#,
+        "minus" => r#"<path d="M5 12h14"/>"#,
+        "meter" => r#"<path d="M5 19a9 9 0 1 1 14 0M12 14l4-5"/><circle cx="12" cy="14" r="1.5" fill="currentColor"/>"#,
         "close" => r#"<path d="M6 6l12 12M18 6L6 18"/>"#,
         "trash" => r#"<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>"#,
         "edit" => r#"<path d="M4 20l1-4L16 5l3 3L8 19zM14 7l3 3"/>"#,

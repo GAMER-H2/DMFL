@@ -1,5 +1,5 @@
-//! `ui-host TARGET`, where the target is `window:ID`, `panel`, `launcher` or `notices`. The scene arrives on standard
-//! input, and what the user does leaves on standard output, see `dmfl_scene::host`.
+//! `ui-host TARGET`, where the target is `window:ID`, `panel`, `launcher`, `notices` or `overlay`. The scene arrives
+//! on standard input, and what the user does leaves on standard output, see `dmfl_scene::host`.
 
 use std::os::fd::AsFd;
 
@@ -17,7 +17,8 @@ fn target(s: &str) -> Result<Target> {
         None if s == "panel" => Target::Panel,
         None if s == "launcher" => Target::Launcher,
         None if s == "notices" => Target::Notices,
-        _ => bail!("usage: ui-host window:ID|panel|launcher|notices"),
+        None if s == "overlay" => Target::Overlay,
+        _ => bail!("usage: ui-host window:ID|panel|launcher|notices|overlay"),
     })
 }
 

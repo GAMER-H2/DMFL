@@ -839,7 +839,7 @@ dependencies = [
 [[package]]
 name = "porthole-ipc"
 version = "0.1.0"
-source = "git+https://github.com/GAMER-H2/porthole#34d0f4fbe9358747a066351aae11ac668661d6ab"
+source = "git+https://github.com/GAMER-H2/porthole#876592f736e6c393c4e024fa4c3a477d5fb4a240"
 dependencies = [
  "anyhow",
  "postcard",
